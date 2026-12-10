@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Spotify Now Playing</title>
+  <title>Marshall Pad Player</title>
   <link rel="icon" href="assets/Spotify_Primary_Logo_RGB_Green.png" type="image/png">
   <meta name="theme-color" content="#000000" />
   
@@ -519,17 +519,14 @@
   </div>
 
   <script>
-  const SPOTIFY_CLIENT_ID = "YOUR_SPOTIFY_CLIENT_ID_HERE"; // Replace with your Spotify Client ID from Spotify Developer Dashboard
+  const SPOTIFY_CLIENT_ID = "e8c2796b8e8442ffa12fa14dd5828026"; // Replace with your Spotify Client ID from Spotify Developer Dashboard
   const here = new URL(window.location.href);
   const basePath = here.pathname.endsWith("/") ? here.pathname : here.pathname + "/";
   const REDIRECT_URI = here.origin + basePath;
   const SCOPES = [
     "user-read-currently-playing", 
     "user-read-playback-state", 
-    "user-modify-playback-state",
-    "streaming",
-    "user-read-email",
-    "user-read-private"
+    "user-modify-playback-state"
   ];
 
   // Audio visualizer state
