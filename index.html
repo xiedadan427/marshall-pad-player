@@ -358,7 +358,36 @@
       width: 100%;
       height: 100%;
     }
-  </style>
+  
+/* Dedicated tablet layout */
+main {padding:24px!important; overflow:hidden!important}
+#card {display:grid!important;grid-template-columns:minmax(240px,36%) minmax(0,1fr);max-width:1500px!important;height:calc(100dvh - 150px);padding:28px!important;gap:48px!important;background:rgba(18,18,18,.65)!important;border-color:rgba(255,255,255,.08)!important;box-shadow:none!important}
+.music-panel {min-width:0;display:flex;flex-direction:column;justify-content:center;height:100%;gap:20px;overflow:auto}
+#artWrap {width:100%!important;max-width:min(100%,38vh)!important;align-self:center}
+#title {font-size:clamp(22px,2.7vw,40px)!important;line-height:1.2}
+#artists {font-size:18px!important} #album {font-size:14px!important}
+#progress {margin-top:18px!important}
+.main-transport {display:flex;justify-content:center;align-items:center;gap:24px;margin-top:22px}
+.main-transport button {font-size:24px;width:58px;height:58px;border-radius:50%;background:#303030;color:white}
+.main-transport button:nth-child(2){background:#fafafa;color:#111;width:68px;height:68px}
+.lyrics-panel {height:100%;min-height:0;display:flex;flex-direction:column;min-width:0;padding:12px 0}
+.lyrics-heading {display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a3a3a3;font-size:13px;letter-spacing:.12em;margin-bottom:12px}
+#lyrics-status {letter-spacing:0;text-align:right;font-size:12px}
+#lyrics-lines {overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;scroll-behavior:smooth;padding:16vh 12px;scrollbar-width:none;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.lyric-line {font-size:clamp(28px,3.7vw,54px);line-height:1.55;font-weight:750;color:#777;margin:0 0 22px;transition:color .35s,opacity .35s;overflow-wrap:anywhere}
+.lyric-line.active {color:white;opacity:1}.lyric-line.past{color:#aaa}
+.lyrics-empty {font-size:24px;color:#a3a3a3;line-height:1.6}
+#search-open {position:fixed;top:16px;right:24px;z-index:45;border:1px solid #555;border-radius:30px;padding:10px 20px;background:#171717;color:white;font-size:15px}
+#search-dialog {color:#eee;background:#151515;border:1px solid #444;border-radius:24px;width:min(760px,92vw);max-height:85dvh;padding:24px;margin:auto}
+#search-dialog::backdrop {background:#000b;backdrop-filter:blur(12px)}
+.search-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;font-size:22px;font-weight:700}.search-header button{padding:8px 12px}
+#song-search {display:flex;gap:10px}#song-query{flex:1;min-width:0;border:1px solid #555;background:#242424;color:white;padding:14px;border-radius:12px;font-size:17px}
+#song-search button {border-radius:12px;padding:10px 20px;background:#22c55e;color:#101010;font-weight:700}
+#search-message {color:#aaa;margin:16px 0;font-size:14px}#search-results{max-height:55dvh;overflow-y:auto}
+.song-result{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:12px;border-radius:12px;background:transparent;color:white}.song-result:hover{background:#303030}.song-result:disabled{opacity:.5}.song-result img{width:56px;height:56px;border-radius:6px;object-fit:cover}.song-result span{display:block}.song-result small{color:#aaa;font-size:13px}.song-result .track-details{flex:1;min-width:0}
+@media(max-width:700px){main{padding:12px!important}#card{grid-template-columns:1fr!important;height:calc(100dvh - 160px);padding:18px!important;gap:12px!important;overflow:auto!important}.music-panel{height:auto;overflow:visible;gap:12px}#artWrap{max-width:150px!important}#title{font-size:22px!important}.lyrics-panel{min-height:360px;height:50dvh}#lyrics-lines{padding:10vh 8px}.lyric-line{font-size:30px}.main-transport{margin-top:10px}.main-transport button{width:44px;height:44px}.main-transport button:nth-child(2){width:54px;height:54px}#search-open{top:8px;right:12px}footer{gap:8px!important}}
+
+</style>
 </head>
 <body class="bg-black text-neutral-100 antialiased overflow-hidden">
 
@@ -383,7 +412,8 @@
       
       <section id="card" class="flex flex-col landscape:flex-row items-center gap-4 sm:gap-6 md:gap-8 lg:gap-10 p-5 sm:p-6 md:p-8 lg:p-10 w-full max-w-4xl bg-neutral-900/90 backdrop-blur-xl border border-neutral-700/80 rounded-2xl sm:rounded-3xl shadow-2xl opacity-0 z-30">
         
-        <!-- Album Art -->
+        <div class="music-panel">
+<!-- Album Art -->
         <div id="artWrap" class="w-full max-w-[280px] sm:max-w-xs landscape:w-2/5 landscape:max-w-[40vh] flex-shrink-0" data-playing="false">
           <img id="art" alt="Album Art" class="aspect-square w-full rounded-xl sm:rounded-2xl shadow-xl object-cover" src="https://placehold.co/600x600/121212/222222?text=Spotify&font=inter" />
         </div>
@@ -413,6 +443,8 @@
           </div>
         </div>
 
+<div class="main-transport"><button id="main-prev" aria-label="上一首">⏮</button><button id="main-play" aria-label="播放或暂停">▶</button><button id="main-next" aria-label="下一首">⏭</button></div>
+</div><aside class="lyrics-panel"><div class="lyrics-heading"><span>歌词</span><span id="lyrics-status"></span><button id="lyrics-retry" type="button">重试</button></div><div id="lyrics-lines" role="region" aria-label="歌曲歌词"><p class="lyrics-empty">播放歌曲后，歌词会出现在这里</p></div></aside>
       </section>
     </main>
 
@@ -451,6 +483,10 @@
       </div>
     </footer>
   </div>
+
+
+<button id="search-open" type="button">⌕ 搜索歌曲</button>
+<dialog id="search-dialog" aria-labelledby="search-heading"><div class="search-header"><h2 id="search-heading">搜索歌曲</h2><button id="search-close" aria-label="关闭搜索">✕</button></div><form id="song-search"><input id="song-query" aria-label="歌名或歌手" placeholder="输入歌名或歌手" autocomplete="off" required><button type="submit">搜索</button></form><p id="search-message" role="status">搜索 Spotify 曲库，点选歌曲在当前设备播放。</p><div id="search-results"></div></dialog>
 
   <!-- Settings Modal -->
   <div id="settingsModal">
@@ -1237,6 +1273,8 @@
 
   function onPlayback(data, networkLatency = 0) {
     lastData = data;
+    loadLyrics(data.item);
+    document.getElementById("main-play").textContent = data.is_playing ? "Ⅱ" : "▶";
     lastUpdateAt = performance.now();
 
     const item = data.item;
@@ -1573,6 +1611,100 @@
     els.visualizer.style.background = '#22c55e';
     els.visualizer.style.color = 'black';
   }
+
+
+  // Lyrics are provided by LRCLIB; no Spotify token is sent to that service.
+  let lyricTrack = null, lyricRows = [], lyricActive = -2, lyricAbort = null;
+  const lyricCache = new Map();
+  const lyricBox = document.getElementById('lyrics-lines');
+  const lyricStatus = document.getElementById('lyrics-status');
+  let manualScrollUntil = 0;
+  lyricBox.addEventListener('touchstart', () => manualScrollUntil = Date.now() + 7000, {passive:true});
+  lyricBox.addEventListener('wheel', () => manualScrollUntil = Date.now() + 7000, {passive:true});
+  function lyricMessage(text) { lyricBox.replaceChildren(); const p = document.createElement('p'); p.className='lyrics-empty'; p.textContent=text; lyricBox.append(p); }
+  function parseLRC(text) {
+    const rows=[]; const offset=Number(text.match(/\[offset:([+-]?\d+)\]/i)?.[1] || 0);
+    for (const line of text.split(/\r?\n/)) {
+      const marks=[...line.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];
+      const words=line.replace(/\[[^\]]*\]/g,'').trim();
+      for (const m of marks) rows.push({time:Math.max(0,Number(m[1])*60000+Number(m[2])*1000+offset),text:words||'♪'});
+    }
+    return rows.sort((a,b)=>a.time-b.time);
+  }
+  function renderLyrics(record) {
+    lyricRows = record.syncedLyrics ? parseLRC(record.syncedLyrics) : [];
+    lyricActive=-2; lyricBox.replaceChildren();
+    if (record.instrumental) {lyricStatus.textContent='纯音乐';lyricMessage('纯音乐 · 请欣赏');return;}
+    const lines=lyricRows.length ? lyricRows.map(r=>r.text) : (record.plainLyrics || '').split(/\r?\n/).filter(Boolean);
+    if (!lines.length){lyricStatus.textContent='LRCLIB';lyricMessage('暂无匹配歌词');return;}
+    lyricStatus.textContent=lyricRows.length?'LRCLIB · 同步歌词':'LRCLIB · 无时间轴，可手动滚动';
+    for(const text of lines){const p=document.createElement('p');p.className='lyric-line';p.textContent=text;lyricBox.append(p);}
+    lyricBox.scrollTop=0; syncLyrics();
+  }
+  async function loadLyrics(item) {
+    const key=item?.id || item?.uri || null;
+    if(key===lyricTrack)return;
+    lyricTrack=key; lyricRows=[];lyricActive=-2;manualScrollUntil=0;lyricAbort?.abort();
+    if(!item){lyricStatus.textContent='';lyricMessage('播放歌曲后，歌词会出现在这里');return;}
+    if(item.type==='episode'){lyricMessage('播客暂无歌词');return;}
+    if(lyricCache.has(key)){renderLyrics(lyricCache.get(key));return;}
+    lyricStatus.textContent='正在匹配';lyricMessage('正在查找歌词…');
+    const controller=new AbortController();lyricAbort=controller;
+    const timeout=setTimeout(()=>controller.abort(),15000);
+    try {
+      const q=new URLSearchParams({track_name:item.name,artist_name:item.artists?.[0]?.name||'',duration:String(Math.round(item.duration_ms/1000))});
+      if(item.album?.name)q.set('album_name',item.album.name);
+      let res=await fetch('https://lrclib.net/api/get?'+q,{signal:controller.signal});
+      if(res.status===404){q.delete('album_name');res=await fetch('https://lrclib.net/api/get?'+q,{signal:controller.signal});}
+      if(key!==lyricTrack)return;
+      if(res.status===404){lyricStatus.textContent='LRCLIB';lyricMessage('暂无匹配歌词 · 可以继续选歌');return;}
+      if(!res.ok)throw new Error('歌词服务暂不可用');
+      const record=await res.json();if(key!==lyricTrack)return;
+      lyricCache.set(key,record);if(lyricCache.size>30)lyricCache.delete(lyricCache.keys().next().value);renderLyrics(record);
+    }catch(e){if(key===lyricTrack){lyricStatus.textContent='加载失败';lyricMessage('歌词暂时无法加载，请检查网络或点击重试');}}
+    finally{clearTimeout(timeout);}
+  }
+  function syncLyrics(){
+    if(!lyricRows.length||!lastData?.item||lyricTrack!==(lastData.item.id||lastData.item.uri))return;
+    const pos=(lastData.progress_ms||0)+(lastData.is_playing?performance.now()-lastUpdateAt:0);
+    let idx=-1;for(let i=0;i<lyricRows.length;i++){if(lyricRows[i].time<=pos)idx=i;else break;}
+    if(idx!==lyricActive){lyricActive=idx;[...lyricBox.children].forEach((el,i)=>{el.classList.toggle('active',i===idx);el.classList.toggle('past',i<idx);});}
+    if(idx>=0&&Date.now()>manualScrollUntil){const el=lyricBox.children[idx];const top=el.offsetTop-lyricBox.offsetTop-lyricBox.clientHeight/2+el.clientHeight/2;if(Math.abs(lyricBox.scrollTop-top)>20)lyricBox.scrollTo({top,behavior:'smooth'});}
+  }
+  setInterval(syncLyrics,350);
+  document.getElementById('lyrics-retry').addEventListener('click',()=>{if(lastData?.item){lyricCache.delete(lyricTrack);lyricTrack=null;loadLyrics(lastData.item);}});
+  document.getElementById('main-prev').addEventListener('click',skipPrevious);
+  document.getElementById('main-play').addEventListener('click',playPause);
+  document.getElementById('main-next').addEventListener('click',skipNext);
+  const searchDialog=document.getElementById('search-dialog');
+  document.getElementById('search-open').addEventListener('click',()=>{searchDialog.showModal();document.getElementById('song-query').focus();});
+  document.getElementById('search-close').addEventListener('click',()=>searchDialog.close());
+  searchDialog.addEventListener('click',e=>{if(e.target===searchDialog)searchDialog.close();});
+  const searchMsg=document.getElementById('search-message'),searchResults=document.getElementById('search-results');
+  let searchAbort=null;
+  async function spotifyRequest(path,options={}){
+    if(!await refreshIfNeeded())throw new Error('请先连接 Spotify');
+    const res=await fetch('https://api.spotify.com/v1'+path,{...options,headers:{Authorization:'Bearer '+loadSession().access_token,'Content-Type':'application/json',...options.headers}});
+    if(!res.ok){const err=await res.json().catch(()=>({}));throw new Error(res.status===429?'请求过于频繁，请稍后再试':res.status===403?'Spotify 暂不允许此操作，请确认会员及应用权限':err.error?.message||('Spotify 请求失败 ('+res.status+')'));}
+    return res.status===204?null:res.json();
+  }
+  document.getElementById('song-search').addEventListener('submit',async e=>{
+    e.preventDefault();const query=document.getElementById('song-query').value.trim();if(!query)return;
+    searchAbort?.abort();const controller=new AbortController();searchAbort=controller;
+    searchMsg.textContent='正在搜索…';searchResults.replaceChildren();
+    try{
+      const result=await spotifyRequest('/search?'+new URLSearchParams({q:query,type:'track',limit:'10'}),{signal:controller.signal});
+      if(controller!==searchAbort)return;
+      const tracks=result.tracks?.items||[];searchMsg.textContent=tracks.length?'点选歌曲，在当前 Spotify 设备播放':'没有找到歌曲，试试歌手名或其他关键词';
+      for(const track of tracks){
+        const b=document.createElement('button');b.className='song-result';b.type='button';
+        const img=document.createElement('img');img.src=track.album?.images?.slice(-1)[0]?.url||'';img.alt='';img.loading='lazy';
+        const details=document.createElement('span');details.className='track-details';const title=document.createElement('span');title.textContent=track.name;const by=document.createElement('small');by.textContent=(track.artists||[]).map(a=>a.name).join(' / ')+' · '+(track.album?.name||'');details.append(title,by);const action=document.createElement('span');action.textContent='▶';b.append(img,details,action);
+        b.addEventListener('click',async()=>{b.disabled=true;searchMsg.textContent='正在播放…';try{const state=await spotifyRequest('/me/player');const id=state?.device?.id||lastData?.device?.id;if(!id)throw new Error('请先在平板 Spotify App 中播放一首歌，再回来点选');await spotifyRequest('/me/player/play?device_id='+encodeURIComponent(id),{method:'PUT',body:JSON.stringify({uris:[track.uri]})});searchDialog.close();setTimeout(poll,700);}catch(err){searchMsg.textContent=err.message;}finally{b.disabled=false;}});
+        searchResults.append(b);
+      }
+    }catch(err){if(err.name!=='AbortError')searchMsg.textContent=err.message;}
+  });
 
   boot();
   </script>
