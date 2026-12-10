@@ -360,7 +360,7 @@
     }
   
 /* Dedicated tablet layout */
-main {padding:24px!important; overflow:hidden!important}
+main {padding:24px!important; overflow:hidden!important;touch-action:pan-y!important}
 #card {display:grid!important;grid-template-columns:minmax(240px,36%) minmax(0,1fr);max-width:1500px!important;height:calc(100dvh - 150px);padding:28px!important;gap:48px!important;background:rgba(18,18,18,.65)!important;border-color:rgba(255,255,255,.08)!important;box-shadow:none!important}
 .music-panel {min-width:0;display:flex;flex-direction:column;justify-content:center;height:100%;gap:20px;overflow:auto}
 #artWrap {width:100%!important;max-width:min(100%,38vh)!important;align-self:center}
@@ -1068,6 +1068,9 @@ main {padding:24px!important; overflow:hidden!important}
 
   function onDisconnected() {
     stopPolling();
+    lastData = null;
+    loadLyrics(null);
+    document.getElementById("main-play").textContent = "▶";
     stopLiveBackground();
     stopArtAmbience();
     setBadge('Not connected', 'neutral');
@@ -1575,6 +1578,7 @@ main {padding:24px!important; overflow:hidden!important}
 
   // Keyboard shortcuts
   document.addEventListener('keydown', async (e) => {
+    if (e.target.closest('input,textarea,select,[contenteditable="true"]') || document.getElementById('search-dialog').open) return;
     // F key for fullscreen (case-insensitive)
     if (e.key === 'f' || e.key === 'F') {
       e.preventDefault();
