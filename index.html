@@ -387,6 +387,9 @@ main {padding:24px!important; overflow:hidden!important;touch-action:pan-y!impor
 .song-result{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:12px;border-radius:12px;background:transparent;color:white}.song-result:hover{background:#303030}.song-result:disabled{opacity:.5}.song-result img{width:56px;height:56px;border-radius:6px;object-fit:cover}.song-result span{display:block}.song-result small{color:#aaa;font-size:13px}.song-result .track-details{flex:1;min-width:0}
 @media(max-width:700px){main{padding:12px!important}#card{grid-template-columns:1fr!important;height:calc(100dvh - 160px);padding:18px!important;gap:12px!important;overflow:auto!important}.music-panel{height:auto;overflow:visible;gap:12px}#artWrap{max-width:150px!important}#title{font-size:22px!important}.lyrics-panel{min-height:360px;height:50dvh}#lyrics-lines{padding:10vh 8px}.lyric-line{font-size:30px}.main-transport{margin-top:10px}.main-transport button{width:44px;height:44px}.main-transport button:nth-child(2){width:54px;height:54px}#search-open{top:8px;right:12px}footer{gap:8px!important}}
 
+
+.music-panel{gap:12px;min-height:0;scrollbar-width:none}.music-panel > .flex-1{flex:0 0 auto}.music-panel #artWrap{max-width:min(100%,30vh)!important;flex-shrink:0}.main-transport{flex-shrink:0;margin-top:8px}
+@media(min-width:701px) and (max-height:700px){.music-panel #artWrap{max-width:22vh!important}.music-panel{gap:8px}#title{font-size:24px!important}#artists{font-size:15px!important}#state{margin-bottom:6px!important}#progress{margin-top:10px!important}.main-transport button{width:44px;height:44px}.main-transport button:nth-child(2){width:52px;height:52px}}
 </style>
 </head>
 <body class="bg-black text-neutral-100 antialiased overflow-hidden">
